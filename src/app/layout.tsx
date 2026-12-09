@@ -3,7 +3,9 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'PDF Studio',
+  title: { default: 'PDF Editor X', template: '%s | PDF Editor X' },
+  applicationName: 'PDF Editor X',
+  icons: { icon: '/icon.svg' },
   description: 'A private, local-first PDF editor that runs entirely in your browser.',
 };
 

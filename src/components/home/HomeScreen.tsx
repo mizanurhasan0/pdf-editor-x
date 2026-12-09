@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Logo } from '@/components/ui/logo';
 import { AlertTriangle, FileText, Loader2, Lock, ShieldCheck, Trash2, Upload, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useDocumentStore } from '@/stores/document';
@@ -17,14 +18,6 @@ const SAMPLES = [
   { file: 'sample-scanned.pdf', label: 'Scanned (OCR)' },
   { file: 'sample-rotated.pdf', label: 'Rotated pages' },
 ];
-
-function Logo({ className }: { className?: string }) {
-  return (
-    <span className={cn('flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-panel', className)}>
-      <FileText className="size-5" />
-    </span>
-  );
-}
 
 export function HomeScreen() {
   const status = useDocumentStore((s) => s.status);
@@ -54,8 +47,8 @@ export function HomeScreen() {
       onDrop={(e) => { e.preventDefault(); depth.current = 0; setOver(false); if (!loading) pick(e.dataTransfer.files); }}
     >
       <header className="flex items-center gap-2.5 px-6 py-4">
-        <Logo />
-        <span className="text-base font-semibold tracking-tight">PDF Studio</span>
+        <Logo className="size-9" />
+        <span className="text-base font-semibold tracking-tight">PDF Editor <span className="bg-gradient-to-br from-amber-400 to-rose-500 bg-clip-text text-transparent">X</span></span>
       </header>
 
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-6 pb-10 pt-6">

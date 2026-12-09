@@ -1,10 +1,11 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowLeft, Download, FolderOpen, FileText, Keyboard, Loader2, Maximize, Minus, Moon, MoreHorizontal, PanelLeft, PanelRight, Plus, Redo2, RotateCcw, Save,
+  ArrowLeft, Download, FolderOpen, Keyboard, Loader2, Maximize, Minus, Moon, MoreHorizontal, PanelLeft, PanelRight, Plus, Redo2, RotateCcw, Save,
   ScanText, ScanLine, Sun, Undo2, X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Logo } from '@/components/ui/logo';
 import { Input } from '@/components/ui/input';
 import { Tip } from '@/components/ui/tooltip';
 import { Separator } from '@/components/ui/separator';
@@ -133,7 +134,7 @@ export function TopBar() {
         <Tip label={leftOpen ? 'Hide pages' : 'Show pages'}>
           <Button variant={leftOpen ? 'active' : 'ghost'} size="icon" aria-label="Toggle page thumbnails" onClick={() => ui().set({ leftOpen: !leftOpen })}><PanelLeft /></Button>
         </Tip>
-        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground"><FileText className="size-4" /></span>
+        <Logo className="size-7" />
         <FileName />
         {dirty && <span className="size-1.5 shrink-0 rounded-full bg-amber-500" title="Unsaved changes" />}
       </div>

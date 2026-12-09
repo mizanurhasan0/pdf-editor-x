@@ -196,7 +196,7 @@ export class PdfLibOverlayEngine implements ExportEngine {
       for (const b of ocrByPage.get(model.id) ?? []) ctx.invisibleText(b);
       input.onProgress?.(i + 1, pages.length);
     }
-    out.setProducer('PDF Studio (pdf-lib)');
+    out.setProducer('PDF Editor X (pdf-lib)');
     out.setModificationDate(new Date());
     if (input.title) out.setTitle(input.title);
     return out.save();

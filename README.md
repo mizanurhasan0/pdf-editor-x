@@ -1,4 +1,6 @@
-# PDF Studio
+<p align="center"><img src="public/logo.svg" alt="PDF Editor X logo" width="96" height="96"></p>
+
+<h1 align="center">PDF Editor X</h1>
 
 A local-first PDF editor that runs entirely in your browser. Open a PDF, click on its text to change it, add text, images, shapes, drawings and signatures, rearrange pages, and export a new PDF. **Your files never leave your machine**: there is no server-side processing, no upload, no analytics.
 
@@ -45,7 +47,7 @@ A local-first PDF editor that runs entirely in your browser. Open a PDF, click o
 Requirements: **Node.js 20 or newer** and npm (`brew install node` or https://nodejs.org).
 
 ```bash
-cd pdf-studio
+cd pdf-editor-x
 npm install        # also copies PDF.js, fonts and OCR data from node_modules into public/
 npm run dev        # http://localhost:3000
 ```

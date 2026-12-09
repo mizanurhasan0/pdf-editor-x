@@ -2,7 +2,7 @@
 
 ## Text editing
 
-- **Overlay, not true replacement.** Edited original text is exported as an opaque mask plus new text on top. The original text is still in the file underneath and can be extracted by tools that ignore painting order (copy/paste in some viewers, `pdftotext`, search indexes). **Do not use PDF Studio to redact sensitive information.** See [ENGINES.md](ENGINES.md).
+- **Overlay, not true replacement.** Edited original text is exported as an opaque mask plus new text on top. The original text is still in the file underneath and can be extracted by tools that ignore painting order (copy/paste in some viewers, `pdftotext`, search indexes). **Do not use PDF Editor X to redact sensitive information.** See [ENGINES.md](ENGINES.md).
 - **The mask is a single solid colour** sampled from just outside the text. Over gradients, photos or patterned backgrounds the patch is visible.
 - **Line-level blocks.** Each line (or table cell / column segment) is edited separately; paragraphs are not reflowed across lines. Rotated text is one block per run.
 - **Formatting is per element, not per run.** Mixed bold/colour inside one line becomes separate blocks only when the PDF changes font or size; you cannot style part of a block.

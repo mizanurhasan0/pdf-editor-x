@@ -1,6 +1,6 @@
 # Architecture
 
-PDF Studio separates three concerns that are easy to tangle in a PDF editor:
+PDF Editor X separates three concerns that are easy to tangle in a PDF editor:
 
 ```
  ┌────────────────┐    ┌──────────────────────┐    ┌───────────────────┐

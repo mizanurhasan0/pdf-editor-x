@@ -1,5 +1,5 @@
 /**
- * Coordinate conversion between the three spaces used by PDF Studio.
+ * Coordinate conversion between the three spaces used by PDF Editor X.
  *
  *  1. PDF user space      – origin bottom-left, y up, points, relative to the page's
  *                           (unrotated) visible box [x0,y0,x1,y1].
