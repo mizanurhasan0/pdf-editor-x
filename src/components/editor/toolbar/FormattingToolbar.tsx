@@ -14,7 +14,7 @@ import { ToolButtons } from './ToolButtons';
 const HINTS: Record<Tool, string> = {
   select: '',
   hand: 'Drag to pan around the document.',
-  'text-edit': 'Click existing text on the page to edit it.',
+  'text-edit': '',
   'add-text': 'Click the page to add text',
   image: 'Click the page to place an image.',
   shape: 'Drag on the page to draw a shape.',
@@ -140,7 +140,7 @@ export function FormattingToolbar() {
     case 'mixed': context = <><Hint>{`${info.elements.length} elements selected`}</Hint><OpacityControl info={info} /></>; break;
     default:
       context = tool === 'add-text' || tool === 'text-edit'
-        ? <><Hint>{HINTS[tool]}</Hint><Separator orientation="vertical" className="mx-1" /><TextControls style={defaults} /></>
+        ? <>{HINTS[tool] && <><Hint>{HINTS[tool]}</Hint><Separator orientation="vertical" className="mx-1" /></>}<TextControls style={defaults} /></>
         : tool === 'shape'
           ? <><Hint>{HINTS[tool]}</Hint><Separator orientation="vertical" className="mx-1" /><ShapeDefaultsControls /></>
           : HINTS[tool] ? <Hint>{HINTS[tool]}</Hint> : null;
