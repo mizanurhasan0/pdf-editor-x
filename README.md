@@ -6,41 +6,43 @@ A local-first PDF editor that runs entirely in your browser. Open a PDF, click o
 
 > Honest note: edited original text is exported as *mask + redraw* (a coloured patch with new text on top), not as a true rewrite of the PDF's text objects. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) and [docs/ENGINES.md](docs/ENGINES.md).
 
-## Screenshots
+## Tutorial
 
-| | |
-| --- | --- |
-| **1. Start screen.** Drop a PDF, browse for one, or try a sample. ![Start screen](docs/screenshots/01-home.jpg) | **2. Edit text.** Click any line of text, then change the words, font, size and colour. ![Edit text](docs/screenshots/02-edit-text.jpg) |
-| **3. Pages.** Thumbnails on the left; drag the edge to make them smaller or bigger, drag a page to reorder it. ![Pages sidebar](docs/screenshots/03-pages-sidebar.jpg) | **4. Move a region.** Press `R`, draw a box around any area (text and graphics), then drag it. ![Move region](docs/screenshots/04-move-region.jpg) |
-| **5. Move to another page.** Drag a piece onto a different page, or use the page button in the toolbar. ![Move to page](docs/screenshots/05-move-to-page.jpg) | **6. Narrow window?** Controls that do not fit go behind the **...** button instead of a scrollbar. ![Toolbar overflow menu](docs/screenshots/06-toolbar-more-menu.jpg) |
+**1. Open a PDF** — drop a file, browse, or try a sample.
 
-## How to use it (step by step)
+![Open](docs/screenshots/01-open.jpg)
 
-1. **Open a PDF.** Drag it onto the start screen, press **Browse Files**, or pick a sample. Nothing is uploaded; it stays on your computer.
-2. **Change existing text.** Click a line of text and type. Use the toolbar above the page for font, size, bold/italic, colour, alignment and more. Press `Esc` when done.
-3. **Change the font of everything.** Click an empty spot so nothing is selected. In the right panel, under **Global font**, pick a font and press **This page** or **All pages**.
-4. **Move or delete a whole area.** Press `R` (Move region) and drag a box around the area. Drag the box to move it, drag a corner to resize it, or press **Delete** to erase that area. You can draw a second box inside a moved area to move just part of it. Double-click text inside a moved area to edit it.
-5. **Move things to another page.** Drag the selected piece over another page, or press the *Move to another page* button in the toolbar and choose a page.
-6. **Add things.** Text, images, shapes, a freehand pen and signatures are in the toolbar. The page button **Blank** in the left panel adds an empty page.
-7. **Manage pages.** In the left panel, drag a page to reorder it, or use the buttons on a page thumbnail to rotate, duplicate or delete it. Drag the panel edge to resize it.
-8. **Undo anything.** `Cmd/Ctrl+Z`. **Revert all edits** is in the **...** menu at the top right.
-9. **Save your work.** **Download PDF** creates the edited file. **Save** keeps a session in this browser so you can continue later.
-10. **Open another file or go back.** The arrow at the top left returns to the start screen, and **Open** lets you pick another PDF. If you have unsaved changes you get a warning first.
+**2. Edit text** — click a line, then change words, font, size, colour.
+
+![Edit text](docs/screenshots/02-edit-text.jpg)
+
+**3. Change the font of everything** — click empty space, use *Global font* → *This page* / *All pages*.
+
+![Global font](docs/screenshots/03-global-font.jpg)
+
+**4. Move or delete an area** — pick the region tool (`R`), draw a box, drag it. *Delete this area* removes it.
+
+![Move region](docs/screenshots/04-move-region.jpg)
+
+**5. Send it to another page** — use the *Move to another page* button (or drag it onto a page).
+
+![Move to page](docs/screenshots/05-move-to-page.jpg)
+
+![Moved](docs/screenshots/06-moved.jpg)
+
+**6. Leaving with unsaved changes** — you get a warning. Save, discard or cancel.
+
+![Warning](docs/screenshots/07-unsaved-warning.jpg)
+
+**7. Narrow window?** Extra tools wait behind the **⋯** button.
+
+![More menu](docs/screenshots/08-more-menu.jpg)
+
+**8. Finish** — **Download PDF**, or **Save** to continue later.
 
 ## Features
 
-- Click-to-edit original text (line-level blocks), with font, size, colour, bold/italic/underline/strike, sub/superscript, alignment (incl. justify), line height, letter spacing, highlight colour, opacity and rotation
-- **Global font change** for one page or the whole document
-- **Region tool:** lift any area (text and graphics) as one piece, then move, resize, rotate, copy, delete, or move it to another page. Part of a moved region can be moved again, and text inside a moved region can be edited
-- Add text boxes (auto-width or wrapped), images (PNG/JPEG/WebP, paste or drop), shapes (rectangle, rounded, ellipse, line, arrow), freehand pen, eraser for pen strokes, drawn/uploaded signatures
-- Bangla (Bengali) and Latin text, with correct shaping of conjuncts on export (Noto Sans Bengali is embedded)
-- Fonts: Arial, Helvetica, Times New Roman, Courier New, Georgia, Verdana, Roboto, Open Sans, Lato, Montserrat, Noto Sans Bengali, plus your own `.ttf`/`.otf`/`.woff`/`.woff2` files, which are embedded in the exported PDF
-- Pages: thumbnails that show your edits, resizable sidebar, reorder, rotate, duplicate, delete, insert blank pages. Reordering or deleting pages keeps form fields and bookmarks
-- Undo/redo (structured history), copy/paste (also between pages), duplicate, z-order, lock, nudge, zoom and fit
-- OCR (English) for scanned pages so their text can be selected and edited; the exported PDF gets an invisible searchable text layer
-- Unsaved-changes warnings, back to the start screen, open another file
-- Save/restore a session on this device (IndexedDB) and a recent-documents list
-- Light and dark theme, slim scrollbars, toolbar that collapses into a menu on narrow windows
+Edit text · global font · move/delete/copy regions · move content between pages · add text, images, shapes, pen, signatures · page reorder/rotate/duplicate/delete/blank · undo/redo · Bangla support · custom fonts · OCR · light/dark theme.
 
 ## Install (macOS)
 

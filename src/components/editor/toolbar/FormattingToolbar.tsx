@@ -12,7 +12,7 @@ import { ArrangeControls, DrawingControls, ImageControls, OpacityControl, ShapeC
 import { ToolButtons } from './ToolButtons';
 
 const HINTS: Record<Tool, string> = {
-  select: 'Click an element to select it, or drag to move it.',
+  select: '',
   hand: 'Drag to pan around the document.',
   'text-edit': 'Click existing text on the page to edit it.',
   'add-text': 'Click the page to add text',
@@ -74,7 +74,7 @@ function OverflowRow({ children }: { children: React.ReactNode }) {
 
   return (
     <div ref={clipRef} className="relative min-w-0 flex-1 overflow-clip">
-      <div ref={innerRef} className="flex w-max items-center gap-0.5 [&>[data-overflow]]:invisible">{children}</div>
+      <div ref={innerRef} data-toolbar-items className="flex w-max items-center gap-0.5 [&>[data-overflow]]:invisible">{children}</div>
       {first !== null && (
         <div className="absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-background from-70% to-transparent pl-3">
           <Popover>
@@ -93,7 +93,39 @@ function OverflowRow({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * Shows tool names beside their icons only when the names and all current controls fit together.
+ * Toggles `data-labels` on the toolbar and measures synchronously, so there is no visible flicker.
+ */
+function useToolNames() {
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const toolsRef = React.useRef<HTMLDivElement>(null);
+
+  const measure = React.useCallback(() => {
+    const root = rootRef.current, tools = toolsRef.current;
+    const items = root?.querySelector<HTMLElement>('[data-toolbar-items]');
+    if (!root || !tools || !items) return;
+    root.setAttribute('data-labels', '');
+    const spacing = 24; // toolbar padding and gap, plus a little breathing room
+    if (tools.offsetWidth + items.scrollWidth + spacing > root.clientWidth) root.removeAttribute('data-labels');
+  }, []);
+
+  React.useLayoutEffect(() => { measure(); });
+  React.useEffect(() => {
+    const root = rootRef.current;
+    const items = root?.querySelector<HTMLElement>('[data-toolbar-items]');
+    if (!root || !items) return;
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(root);
+    ro.observe(items);
+    return () => ro.disconnect();
+  }, [measure]);
+
+  return { rootRef, toolsRef };
+}
+
 export function FormattingToolbar() {
+  const { rootRef, toolsRef } = useToolNames();
   const info = useSelectionInfo();
   const tool = useToolbarStore((s) => s.tool);
   const defaults = useToolbarStore((s) => s.textDefaults);
@@ -111,12 +143,12 @@ export function FormattingToolbar() {
         ? <><Hint>{HINTS[tool]}</Hint><Separator orientation="vertical" className="mx-1" /><TextControls style={defaults} /></>
         : tool === 'shape'
           ? <><Hint>{HINTS[tool]}</Hint><Separator orientation="vertical" className="mx-1" /><ShapeDefaultsControls /></>
-          : <Hint>{HINTS[tool]}</Hint>;
+          : HINTS[tool] ? <Hint>{HINTS[tool]}</Hint> : null;
   }
 
   return (
-    <div role="toolbar" aria-label="Formatting" className="flex h-12 shrink-0 items-center gap-1 overflow-clip border-b border-border bg-background px-2 py-1">
-      <div className="flex shrink-0 items-center gap-1"><ToolButtons /><Separator orientation="vertical" className="mx-1" /></div>
+    <div ref={rootRef} role="toolbar" aria-label="Formatting" className="group/tb flex h-12 shrink-0 items-center gap-1 overflow-clip border-b border-border bg-background px-2 py-1">
+      <div ref={toolsRef} className="flex shrink-0 items-center gap-1"><ToolButtons /><Separator orientation="vertical" className="mx-1" /></div>
       <OverflowRow>
         {context}
         {info.kind !== 'none' && (
