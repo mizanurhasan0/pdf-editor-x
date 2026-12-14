@@ -22,6 +22,7 @@ import { sanitizeText } from '@/engine/text/sanitize';
 import { ExportError, type ExportEngine, type ExportInput } from './engine';
 import { FontBook, browserFontLoader } from './fonts';
 import { assemblePagesInPlace } from './pages';
+import { applyRegionsToAnnotations } from './annotations';
 
 const rgbOps = (hex: string) => {
   const { r, g, b } = hexToRgb(hex);
@@ -196,6 +197,8 @@ export class PdfLibOverlayEngine implements ExportEngine {
       for (const b of ocrByPage.get(model.id) ?? []) ctx.invisibleText(b);
       input.onProgress?.(i + 1, pages.length);
     }
+    // Form fields are annotations, not page content: they follow the regions that move them.
+    try { applyRegionsToAnnotations(out, pages, outPages, geoms, elements, warn); } catch { /* best effort: a malformed annotation must not fail the export */ }
     out.setProducer('PDF Editor X (pdf-lib)');
     out.setModificationDate(new Date());
     if (input.title) out.setTitle(input.title);

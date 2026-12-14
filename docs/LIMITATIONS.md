@@ -16,9 +16,19 @@
 
 - **Encrypted / password-protected PDFs are rejected** (nothing is sent anywhere; remove the password first).
 - **Reorder/delete/duplicate/blank pages edit the original document in place**, so form fields, outlines, named destinations, links and metadata survive. What changes: bookmarks, links and fields that pointed at a deleted page lose their target (fields whose widgets were on a deleted page are removed); a duplicated page does not copy its annotations or form widgets; page labels, article threads and the tagged-PDF structure tree (accessibility tags) are dropped as soon as the page order or count changes. Content that only deleted pages used is removed from the file, but anything still referenced from elsewhere (e.g. a shared font or image used by a kept page) stays.
-- **No editing of form fields, annotations, links or bookmarks.**
+- **No editing of form fields, annotations, links or bookmarks.** Fields do follow the region they are in when it is moved, scaled, rotated, deleted or sent to another page (see "Form fields in moved regions" below).
 - **Digital signatures are invalidated** by any export.
 - **Browser memory limits.** Files over 40 MB warn and over 100 MB are refused; very long documents or high zoom on big pages can exhaust tab memory. Rendering canvases are capped at about 16 M pixels.
+
+## Form fields in moved regions
+
+Form fields are annotations, not page content. A moved region carries along every field (and link, signature, …) of which **at least half lies inside** the region's source area: its box, its stored look and its text size follow the move, scale or rotation, it changes page with the region, and a deleted area hides its fields. What does not follow:
+
+- **A field that straddles the edge** of the region stays where it is when less than half of it is inside. Draw the box around whole fields.
+- **A copy of a region** (duplicate, paste) is a static picture: it shows the fields' look in the editor, but the exported copy has no live fields.
+- **A duplicated page** has no fields at all (see above), so regions on it carry nothing.
+- **Preview (macOS) draws the text of text fields itself** instead of using the stored look. The field's box and text size follow the region, but in a *rotated* region the text stays upright and wraps inside the turned box. PDF.js (Firefox, this editor), Chrome/Edge and Poppler-based viewers show it turned.
+- **Values are not re-laid-out.** A scaled field keeps its text at the scaled size; a longer value typed later is drawn by the viewer at that size.
 
 ## OCR and drawing
 
