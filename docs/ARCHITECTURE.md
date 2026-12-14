@@ -72,6 +72,17 @@ On export a dirty origin produces (1) a solid rectangle in `maskColor` over the 
 
 `PdfLibOverlayEngine` always edits the source document in place (`export/pages.ts`): page reorder, delete, duplicate and blank pages happen inside the same `PDFDocument`, so outlines, forms and metadata survive; references to deleted pages are cleaned out and objects only they used are dropped. Optional input: `customFonts` (embedded subsets of user fonts) and `ocrBlocks` (invisible searchable text). Fonts come from `FontBook`: base-14 for Arial/Helvetica/Times/Courier, embedded subsets of bundled OFL fonts otherwise; Bengali runs always use Noto Sans Bengali, characters a face cannot encode fall back to Roboto, then DejaVu Sans. Vector shapes are built as paths in PDF space (y negated for pdf-lib's `drawSvgPath`).
 
+### Annotations (`export/annotations.ts`)
+
+Form fields are page annotations (`/Annots`), not content, so `embedPage` does not carry them and viewers would paint them above the mask. After the overlays are drawn, `applyRegionsToAnnotations` applies every moved, scaled, rotated or deleted region to the annotations of which at least half lies inside the region's source area (a part cut from a moved region takes its fields along; copies and unmoved regions change nothing):
+
+- `/Rect` follows the region through the same `regionMap` + `viewToPdf` maths as the content, so pages with `/Rotate` and other pages work; the annotation moves between `/Annots` arrays and `/P` is updated.
+- The stored look (`/AP`, every state of checkboxes and radio buttons) is rebuilt for scale/rotation: a new stream wraps the old content in a `cm` and `/BBox` becomes the transformed box. A stream pdf-lib cannot decode keeps its bytes and carries the transform in `/Matrix`.
+- `/DA` font size and `/BS` width are scaled and `/MK /R` gets the turn, for viewers that redraw a field themselves (Preview does for text fields).
+- A deleted area sets the hidden flags. Looks that several fields share are copied, never edited in place, and the objects the pass replaces are dropped.
+
+It never calls `doc.getForm()` (that would make `save()` regenerate every appearance) and writes plain decimal numbers only (exponent notation is invalid PDF and makes Preview and Poppler drop the field).
+
 ## Lazy rendering and memory
 
 - Pages and thumbnails are rendered on demand (thumbnails when scrolled into view); rendered canvases live in a small LRU, evicted canvases are shrunk to 0x0 so the browser frees them.

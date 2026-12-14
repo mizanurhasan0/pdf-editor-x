@@ -42,7 +42,7 @@ A local-first PDF editor that runs entirely in your browser. Open a PDF, click o
 
 ## Features
 
-Edit text · global font · move/delete/copy regions · move content between pages · add text, images, shapes, pen, signatures · page reorder/rotate/duplicate/delete/blank · undo/redo · Bangla support · custom fonts · OCR · light/dark theme.
+Edit text · global font · move/delete/copy regions (the form fields inside move with them) · move content between pages · add text, images, shapes, pen, signatures · page reorder/rotate/duplicate/delete/blank · undo/redo · Bangla support · custom fonts · OCR · light/dark theme.
 
 ## Install (macOS)
 
@@ -115,7 +115,7 @@ src/
     coords.ts          coordinate spaces (PDF user space / base view / display)
     render/            RenderEngine interface + PDF.js implementation
     text/              block grouping, font mapping, colour sampling, text layout
-    export/            ExportEngine interface + pdf-lib overlay engine + font embedding
+    export/            ExportEngine interface + pdf-lib overlay engine + font embedding + annotations that follow regions
     ocr/               Tesseract.js wrapper
   stores/              zustand stores (document, pages, elements, selection, history, ...)
   types/editor.ts      the editing model

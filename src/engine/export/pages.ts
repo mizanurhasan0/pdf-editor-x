@@ -241,8 +241,8 @@ function cleanReferences(doc: PDFDocument, dead: Set<PDFRef>, deadAnnots: Set<PD
   for (const page of doc.getPages()) page.node.delete(N('StructParents'));
 }
 
-/** Drop objects that existed in the source file and are no longer reachable from the trailer. */
-function dropUnreachable(doc: PDFDocument, snapshot: Set<PDFRef>): void {
+/** Every object that is reachable from the trailer. */
+export function reachableObjects(doc: PDFDocument): Set<PDFRef> {
   const ctx = doc.context;
   const live = new Set<PDFRef>();
   const stack: PDFObject[] = [];
@@ -263,5 +263,11 @@ function dropUnreachable(doc: PDFDocument, snapshot: Set<PDFRef>): void {
       for (const v of o.dict.values()) stack.push(v);
     }
   }
-  for (const ref of snapshot) if (!live.has(ref)) ctx.delete(ref);
+  return live;
+}
+
+/** Drop the objects in `snapshot` that are no longer reachable from the trailer. */
+export function dropUnreachable(doc: PDFDocument, snapshot: Set<PDFRef>): void {
+  const live = reachableObjects(doc);
+  for (const ref of snapshot) if (!live.has(ref)) doc.context.delete(ref);
 }

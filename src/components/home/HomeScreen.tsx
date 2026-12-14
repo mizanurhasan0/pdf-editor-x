@@ -17,6 +17,7 @@ const SAMPLES = [
   { file: 'sample-bangla-english.pdf', label: 'Bangla + English' },
   { file: 'sample-scanned.pdf', label: 'Scanned (OCR)' },
   { file: 'sample-rotated.pdf', label: 'Rotated pages' },
+  { file: 'sample-form.pdf', label: 'Form fields' },
 ];
 
 export function HomeScreen() {

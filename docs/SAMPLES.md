@@ -16,6 +16,7 @@ The tests load these files directly (`tests/helpers.ts`), so keep their text and
 | `sample-bangla-english.pdf` | 1 (A4) | Latin and Bangla text (Noto Sans Bengali, shaped conjuncts) and a mixed Bangla/English line |
 | `sample-scanned.pdf` | 1 (A4) | Image-only page (an invoice drawn into a JPEG) for scanned-page detection and OCR |
 | `sample-rotated.pdf` | 1 | 600x400 page with `/Rotate 90` (base view 400x600): validates the coordinate maths for overlays on rotated pages |
+| `sample-form.pdf` | 2 (A4) | AcroForm: three text fields with values (10 pt), two checkboxes and one radio group, plus an empty page. For regions that carry form fields (`tests/region-form.test.ts`) |
 
 ## Verifying exports
 

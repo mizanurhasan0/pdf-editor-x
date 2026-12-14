@@ -1,5 +1,5 @@
 // Generates the sample/test PDFs in public/samples. Run: npm run samples
-import { PDFDocument, StandardFonts, rgb, degrees } from 'pdf-lib';
+import { PDFDocument, PDFName, PDFString, StandardFonts, rgb, degrees } from 'pdf-lib';
 import 'regenerator-runtime/runtime.js'; // fontkit's Indic (Bengali) shaper needs it
 import fontkit from '@pdf-lib/fontkit';
 import { createCanvas } from '@napi-rs/canvas';
@@ -124,4 +124,49 @@ const lorem = 'PDF Studio edits text locally in your browser. Select a line, cha
   p.drawText('Overlay coordinates must follow the rotation.', { x: 60, y: 260, size: 14, font: f });
   p.setRotation(degrees(90));
   await save(doc, 'sample-rotated.pdf');
+}
+
+// 7. Form fields (AcroForm) ----------------------------------------------------------------------------
+// Geometry is relied on by tests/region-form.test.ts: field rows at the view y positions 124/150/176
+// (text, with values in the first two), checkboxes at 232/248, one radio group at 266/282, all 9×9 at x 46.
+{
+  const W = 595.28, H = 841.89;
+  const doc = await PDFDocument.create();
+  const page = doc.addPage([W, H]);
+  const f = await doc.embedFont(StandardFonts.Helvetica);
+  const b = await doc.embedFont(StandardFonts.HelveticaBold);
+  const form = doc.getForm();
+  const ink = rgb(0.2, 0.2, 0.2);
+  const fill = rgb(0.93, 0.93, 1);
+  const y = (top, h = 0) => H - top - h; // top-down view y -> PDF y
+  const text = (s, top, size = 9, font = f, x = 44) => page.drawText(s, { x, y: y(top, size), size, font, color: ink });
+  const field = (name, x, top, w, h = 15) => {
+    const t = form.createTextField(name);
+    // An explicit size, so that a scaled region has a text size to scale.
+    t.acroField.dict.set(PDFName.of('DA'), PDFString.of('/Helv 10 Tf 0.2 0.2 0.2 rg'));
+    t.addToPage(page, { x, y: y(top, h), width: w, height: h, backgroundColor: fill, borderWidth: 0 });
+    return t;
+  };
+  const box = (x, top) => ({ x, y: y(top, 9), width: 9, height: 9, borderWidth: 1, borderColor: ink });
+
+  text('Supplement: Opening an account / setting up a contract for a minor', 40, 16, b);
+  text('First guardian', 100, 10, b);
+  text('Title / surname', 128); field('g1.title', 210, 124, 180).setText('Anna-Maria Sample');
+  text('First name', 154); field('g1.first', 210, 150, 180).setText('John');
+  text('Date of birth (DD.MM.YYYY)', 180); field('g1.dob', 210, 176, 180);
+  page.drawRectangle({ x: 36, y: y(200, 96), width: 420, height: 96, color: rgb(0.93, 0.93, 0.93) }); // behind the authority block
+  text('Until the child reaches adulthood, authority to operate the account is granted to:', 208, 9, b);
+  form.createCheckBox('auth.joint').addToPage(page, box(46, 232)); text('both guardians jointly only', 230, 9, f, 60);
+  form.createCheckBox('auth.either').addToPage(page, box(46, 248)); text('either guardian individually, until revoked', 246, 9, f, 60);
+  const radios = form.createRadioGroup('auth.only');
+  radios.addOptionToPage('first', page, box(46, 266)); text('the first guardian only', 264, 9, f, 60);
+  radios.addOptionToPage('second', page, box(46, 282)); text('the second guardian only', 280, 9, f, 60);
+  radios.select('first');
+  text('Place, date', 326); field('g1.place', 120, 322, 160);
+  text('First guardian signature', 300, 9, f, 300); field('g1.sign', 440, 322, 120);
+  text('Second guardian', 366, 10, b);
+  text('Title / surname', 394); field('g2.title', 210, 390, 180);
+  text('First name', 420); field('g2.first', 210, 416, 180);
+  doc.addPage([W, H]); // empty, for "move to another page"
+  await save(doc, 'sample-form.pdf');
 }
